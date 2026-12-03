@@ -1,4 +1,8 @@
 {
   "@@locale": "it",
-  "@@description": "Traduzioni italiane dell’app"
+  "appTitle": "RepLedger",
+  "navHome": "Home",
+  "navEsercizi": "Esercizi",
+  "navSchede": "Schede",
+  "navImpostazioni": "Impostazioni"
 }

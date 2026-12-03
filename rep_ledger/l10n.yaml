@@ -1,0 +1,5 @@
+# file di configurazione che spiega a Flutter dove trovare i dizionari e come creare il codice
+
+arb-dir: lib/l10n                                   # cartella dove si trovano i file di traduzione
+template-arb-file: app_it.arb                       # file di traduzione principale (lingua di default)
+output-localization-file: app_localizations.dart    # file Dart generato che contiene le classi per accedere alle traduzioni

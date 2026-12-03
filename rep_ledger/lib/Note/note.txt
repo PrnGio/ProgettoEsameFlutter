@@ -1,0 +1,24 @@
+- installazione pacchetti necessari
+    flutter pub add provider shared_preferences http
+    flutter pub add flutter_localizations --sdk=flutter
+    flutter pub add intl:any
+
+
+-comandi utili terminale
+    Termina eventuali processi Dart bloccati nel terminale PowerShell: taskkill /F /IM dart.exe
+
+
+
+-Le modifiche in pubspec.yaml
+    flutter_localizations: È il pacchetto ufficiale di Flutter che traduce 
+    automaticamente i componenti standard di sistema (es. i pulsanti "Annulla" / "Cancel" nei dialoghi, i calendari, o la direzione del testo).
+
+    intl: È la libreria Dart sottostante che gestisce la formattazione di date, numeri e messaggi multilingua.
+
+    generate: true: È l'interruttore che dice a Flutter: "Prima di compilare l'app, 
+    cerca il file l10n.yaml e genera in automatico le classi Dart con tutte le traduzioni".
+
+
+-I file app_it.arb e app_en.arb (i dizionari)
+    L'estensione .arb significa Application Resource Bundle:
+    è un formato standard basato su JSON usato da Google per le traduzioni.

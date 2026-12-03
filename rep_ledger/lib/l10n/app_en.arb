@@ -1,4 +1,8 @@
 {
   "@@locale": "en",
-  "@@description": "English translations for the app"
+  "appTitle": "RepLedger",
+  "navHome": "Home",
+  "navEsercizi": "Exercises",
+  "navSchede": "Workouts",
+  "navImpostazioni": "Settings"
 }

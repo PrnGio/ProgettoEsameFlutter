@@ -1,1 +1,1 @@
-// Definisce esercizio, categoria e tipo di misura con serializzazione JSON.
+// Definisce esercizio categoria e tipo di misura con serializzazione JSON
