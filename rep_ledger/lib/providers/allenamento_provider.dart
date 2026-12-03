@@ -1,4 +1,4 @@
-/// Gestisce esercizi, schede, sessione attiva e storico degli allenamenti
+// Gestisce esercizi, schede, sessione attiva e storico degli allenamenti
 
 import 'package:flutter/material.dart';
 import 'package:rep_ledger/modelli/esercizio.dart';

@@ -1,7 +1,7 @@
-/// Definisce sessione di allenamento e serie registrate con JSON
+// Definisce sessione di allenamento e serie registrate con JSON
 
-/// rappresenta il log di una singola serie durante l'allenamento attivo
-/// stra importante i campi non sono 'final' perché l'utente li modifica in tempo reale mentre si allena
+// rappresenta il log di una singola serie durante l'allenamento attivo
+// stra importante i campi non sono 'final' perché l'utente li modifica in tempo reale mentre si allena
 class SerieRegistrata {
   final int numeroSerie; // numero progressivo final perchè non deve essere modificato (1, 2, 3...)
   int valoreEseguito; // Ripetizioni o secondi realmente completati

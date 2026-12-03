@@ -1,5 +1,5 @@
-/// Contiene EsercizioScheda (i parametri target: serie, rep o secondi, peso, pausa e note) 
-/// e SchedaAllenamento (nome della scheda più la lista degli esercizi)
+// Contiene EsercizioScheda (i parametri target: serie, rep o secondi, peso, pausa e note) 
+// e SchedaAllenamento (nome della scheda più la lista degli esercizi)
 
 
 /// Rappresenta una riga dentro una scheda di allenamento (i valori obiettivo).

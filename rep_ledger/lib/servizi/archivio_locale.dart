@@ -1,4 +1,4 @@
-/// Salva e legge i dati locali in formato JSON tramite SharedPreferences
+// Salva e legge i dati locali in formato JSON tramite SharedPreferences
 
 
 import 'dart:convert';

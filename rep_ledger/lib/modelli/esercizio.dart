@@ -1,5 +1,5 @@
-/// Definisce le categorie muscolari, il tipo di misura (ripetizioni o tempo in secondi),
-/// la classe Esercizio e la lista degli esercizi predefiniti già pronti all'avvio
+// Definisce le categorie muscolari, il tipo di misura (ripetizioni o tempo in secondi),
+// la classe Esercizio e la lista degli esercizi predefiniti già pronti all'avvio
 enum CategoriaEsercizio {
   petto,
   schiena,

@@ -1,42 +1,63 @@
 // Definisce palette e temi Material chiaro e scuro dell’app.
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-/// Classe contenitore che definisce l'identità visiva dell'app (colori, forme, stili)
-/// sia per la modalità scura (default) sia per quella chiara.
+/// Definisce colori, forme e tipografia dell'app per tema scuro e chiaro.
 class TemaApp {
-  // Colore principale dell'app (Verde Smeraldo) da cui Material 3 genera tutte le sfumature
+  // Colore principale dell'app (Verde Smeraldo)
   static const Color _colorePrimario = Color(0xFF10B981);
 
-  /// Restituisce la configurazione completa per il TEMA SCURO.
+  // CAMBIA QUESTA PAROLA PER TESTARE I 4 STILI CON HOT RELOAD ('r'):
+  // Opzioni: 'jakarta' | 'space' | 'outfit' | 'barlow'
+  static const String _fontScelto = 'jakarta';
+
+  /// Applica il font scelto mantenendo intatti i colori del tema (scuro o chiaro).
+  static TextTheme _applicaFont(TextTheme base) {
+    switch (_fontScelto) {
+      case 'space':
+        // Tecnico e geometrico, ottimo per numeri e pesi
+        return GoogleFonts.spaceGroteskTextTheme(base);
+      case 'outfit':
+        // Morbido, moderno e molto leggibile
+        return GoogleFonts.outfitTextTheme(base);
+      case 'barlow':
+        // Sportivo e grintoso, stile cronometro da palestra
+        return GoogleFonts.barlowTextTheme(base);
+      case 'jakarta':
+      default:
+        // Pulito e contemporaneo (stile app fitness moderne)
+        return GoogleFonts.plusJakartaSansTextTheme(base);
+    }
+  }
+
+  /// Configurazione completa per il TEMA SCURO.
   static ThemeData get temaScuro {
-    // Genera automaticamente una palette coerente ottimizzata per sfondi scuri
     final colorScheme = ColorScheme.fromSeed(
       seedColor: _colorePrimario,
       brightness: Brightness.dark,
       surface: const Color(0xFF12151A),
     );
 
-    return ThemeData(
-      useMaterial3: true, // Attiva i componenti moderni Material Design 3
+    // Creiamo prima il tema base scuro...
+    final base = ThemeData(
+      useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: const Color(0xFF0D1015), // Sfondo principale delle schermate
+      scaffoldBackgroundColor: const Color(0xFF0D1015),
       appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFF0D1015), // Barra superiore dello stesso colore dello sfondo
-        elevation: 0, // Rimuove l'ombra sotto la barra superiore per un look piatto e moderno
-        centerTitle: false, // Allinea il titolo a sinistra
+        backgroundColor: Color(0xFF0D1015),
+        elevation: 0,
+        centerTitle: false,
       ),
-      // Stile uniforme per tutte le schede/riquadri (Card) dell'applicazione
       cardTheme: CardThemeData(
         color: const Color(0xFF181C23),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.08)), // Bordo sottile
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
         ),
       ),
-      // Stile uniforme per tutti i campi di testo (TextField)
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: const Color(0xFF181C23),
@@ -44,23 +65,27 @@ class TemaApp {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
-        // Bordo verde quando l'utente clicca dentro un campo per scrivere
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: _colorePrimario, width: 1.5),
         ),
       ),
     );
+
+    // ...e poi applichiamo il font scelto sopra la tipografia scura
+    return base.copyWith(
+      textTheme: _applicaFont(base.textTheme),
+    );
   }
 
-  /// Restituisce la configurazione completa per il TEMA CHIARO.
+  /// Configurazione completa per il TEMA CHIARO.
   static ThemeData get temaChiaro {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: _colorePrimario,
       brightness: Brightness.light,
     );
 
-    return ThemeData(
+    final base = ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: colorScheme,
@@ -90,6 +115,10 @@ class TemaApp {
           borderSide: const BorderSide(color: _colorePrimario, width: 1.5),
         ),
       ),
+    );
+
+    return base.copyWith(
+      textTheme: _applicaFont(base.textTheme),
     );
   }
 }
