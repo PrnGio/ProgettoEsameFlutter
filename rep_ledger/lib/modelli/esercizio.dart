@@ -1,6 +1,5 @@
-// Definisce le categorie muscolari, il tipo di misura (ripetizioni o tempo in secondi),
-// la classe Esercizio e la lista degli esercizi predefiniti già pronti all'avvio
-
+/// Definisce le categorie muscolari, il tipo di misura (ripetizioni o tempo in secondi),
+/// la classe Esercizio e la lista degli esercizi predefiniti già pronti all'avvio
 enum CategoriaEsercizio {
   petto,
   schiena,
@@ -10,38 +9,46 @@ enum CategoriaEsercizio {
   addome,
 }
 
+/// Stabilisce se l'esercizio si misura a ripetizioni (es. Panca) o a secondi (es. Plank)
 enum TipoMisura {
   ripetizioni,
   tempo,
 }
 
+/// Rappresenta un singolo esercizio presente nel catalogo dell'app
 class Esercizio {
-  final String id;
-  final String nome;
-  final CategoriaEsercizio categoria;
-  final TipoMisura tipoMisura;
-  final bool isPredefinito;
+  final String id; // Identificativo univoco (es. 'es_1' o timestamp)
+  final String nome; // Nome visualizzato (es. 'Panca piana bilanciere')
+  final CategoriaEsercizio categoria; // Gruppo muscolare di appartenenza
+  final TipoMisura tipoMisura; // Ripetizioni oppure tempo in secondi
+  final bool isPredefinito; // True se fa parte del catalogo base, False se creato dall'utente
 
+  /// Costruttore della classe: 'required' obbliga a passare i campi essenziali.
   const Esercizio({
     required this.id,
     required this.nome,
     required this.categoria,
     required this.tipoMisura,
-    this.isPredefinito = false,
+    this.isPredefinito = false, // Valore di default se non specificato
   });
 
+  /// SERIALIZZAZIONE: trasforma l'oggetto Dart in una Mappa (chiave-valore)
+  /// pronta per essere salvata come testo JSON in SharedPreferences.
   Map<String, dynamic> toJson() => {
         'id': id,
         'nome': nome,
-        'categoria': categoria.name,
-        'tipoMisura': tipoMisura.name,
+        'categoria': categoria.name, // Converte l'enum in stringa (es. 'petto')
+        'tipoMisura': tipoMisura.name, // Converte l'enum in stringa (es. 'ripetizioni')
         'isPredefinito': isPredefinito,
       };
 
+  /// DESERIALIZZAZIONE: costruttore 'factory' che ricostruisce l'oggetto Esercizio
+  /// partendo da una Mappa letta dal salvataggio locale.
   factory Esercizio.fromJson(Map<String, dynamic> json) {
     return Esercizio(
       id: json['id'] as String,
       nome: json['nome'] as String,
+      // Cerca l'enum corrispondente alla stringa salvata; 'orElse' evita crash se non lo trova
       categoria: CategoriaEsercizio.values.firstWhere(
         (c) => c.name == json['categoria'],
         orElse: () => CategoriaEsercizio.petto,
@@ -50,11 +57,12 @@ class Esercizio {
         (t) => t.name == json['tipoMisura'],
         orElse: () => TipoMisura.ripetizioni,
       ),
+      // '?? false' assegna false se il campo nel JSON fosse nullo
       isPredefinito: json['isPredefinito'] as bool? ?? false,
     );
   }
 
-  /// Catalogo iniziale precaricato al primo avvio dell'app
+  /// Lista statica (condivisa da tutta l'app) con gli esercizi già pronti al primo avvio.
   static const List<Esercizio> catalogoIniziale = [
     // Petto
     Esercizio(id: 'es_1', nome: 'Panca piana bilanciere', categoria: CategoriaEsercizio.petto, tipoMisura: TipoMisura.ripetizioni, isPredefinito: true),
