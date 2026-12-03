@@ -1,35 +1,11 @@
 // Definisce palette e temi Material chiaro e scuro dell’app.
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-/// Definisce colori, forme e tipografia dell'app per tema scuro e chiaro.
+/// Definisce colori e stili dell'app per la modalità scura (default) e chiara.
 class TemaApp {
   // Colore principale dell'app (Verde Smeraldo)
   static const Color _colorePrimario = Color(0xFF10B981);
-
-  // CAMBIA QUESTA PAROLA PER TESTARE I 4 STILI CON HOT RELOAD ('r'):
-  // Opzioni: 'jakarta' | 'space' | 'outfit' | 'barlow'
-  static const String _fontScelto = 'jakarta';
-
-  /// Applica il font scelto mantenendo intatti i colori del tema (scuro o chiaro).
-  static TextTheme _applicaFont(TextTheme base) {
-    switch (_fontScelto) {
-      case 'space':
-        // Tecnico e geometrico, ottimo per numeri e pesi
-        return GoogleFonts.spaceGroteskTextTheme(base);
-      case 'outfit':
-        // Morbido, moderno e molto leggibile
-        return GoogleFonts.outfitTextTheme(base);
-      case 'barlow':
-        // Sportivo e grintoso, stile cronometro da palestra
-        return GoogleFonts.barlowTextTheme(base);
-      case 'jakarta':
-      default:
-        // Pulito e contemporaneo (stile app fitness moderne)
-        return GoogleFonts.plusJakartaSansTextTheme(base);
-    }
-  }
 
   /// Configurazione completa per il TEMA SCURO.
   static ThemeData get temaScuro {
@@ -39,8 +15,7 @@ class TemaApp {
       surface: const Color(0xFF12151A),
     );
 
-    // Creiamo prima il tema base scuro...
-    final base = ThemeData(
+    return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: colorScheme,
@@ -71,11 +46,6 @@ class TemaApp {
         ),
       ),
     );
-
-    // ...e poi applichiamo il font scelto sopra la tipografia scura
-    return base.copyWith(
-      textTheme: _applicaFont(base.textTheme),
-    );
   }
 
   /// Configurazione completa per il TEMA CHIARO.
@@ -85,7 +55,7 @@ class TemaApp {
       brightness: Brightness.light,
     );
 
-    final base = ThemeData(
+    return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: colorScheme,
@@ -115,10 +85,6 @@ class TemaApp {
           borderSide: const BorderSide(color: _colorePrimario, width: 1.5),
         ),
       ),
-    );
-
-    return base.copyWith(
-      textTheme: _applicaFont(base.textTheme),
     );
   }
 }
