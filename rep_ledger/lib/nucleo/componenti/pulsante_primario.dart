@@ -1,1 +1,0 @@
-//Pulsante con stile RepLedger

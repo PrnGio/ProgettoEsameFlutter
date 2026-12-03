@@ -1,1 +1,0 @@
-// Card standard dell'app
