@@ -1,0 +1,3 @@
+lib/providers/allenamento_provider.dart
+    Espone i dati alle schermate e offre i metodi per aggiungere, modificare o eliminare 
+    esercizi, schede e sessioni, salvando tutto automaticamente

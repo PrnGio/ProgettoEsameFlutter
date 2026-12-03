@@ -1,1 +1,108 @@
-// Gestisce esercizi, schede, sessione attiva e storico degli allenamenti.
+/// Gestisce esercizi, schede, sessione attiva e storico degli allenamenti
+
+import 'package:flutter/material.dart';
+import 'package:rep_ledger/modelli/esercizio.dart';
+import 'package:rep_ledger/modelli/scheda.dart';
+import 'package:rep_ledger/modelli/sessione.dart';
+import 'package:rep_ledger/servizi/archivio_locale.dart';
+
+/// Provider centrale per i dati di allenamento (State Management).
+/// Estende ChangeNotifier per avvisare la UI quando i dati cambiano.
+class AllenamentoProvider extends ChangeNotifier {
+  final ArchivioLocale _archivio = ArchivioLocale();
+
+  // Liste private in memoria
+  List<Esercizio> _esercizi = [];
+  List<SchedaAllenamento> _schede = [];
+  List<SessioneAllenamento> _sessioni = [];
+
+  // Getter pubblici in sola lettura (evitano modifiche accidentali dall'esterno)
+  List<Esercizio> get esercizi => List.unmodifiable(_esercizi);
+  List<SchedaAllenamento> get schede => List.unmodifiable(_schede);
+  List<SessioneAllenamento> get sessioni => List.unmodifiable(_sessioni);
+
+  /// Carica tutti i dati salvati dal dispositivo all'avvio dell'app.
+  Future<void> caricaTutto() async {
+    _esercizi = await _archivio.caricaEsercizi();
+    _schede = await _archivio.caricaSchede();
+    _sessioni = await _archivio.caricaSessioni();
+    notifyListeners();
+  }
+
+  // --- GESTIONE ESERCIZI ---
+
+  /// Cerca un esercizio nel catalogo tramite il suo ID (utile nelle schede e nei log).
+  Esercizio? trovaEsercizioPerId(String id) {
+    for (final esercizio in _esercizi) {
+      if (esercizio.id == id) return esercizio;
+    }
+    return null;
+  }
+
+  /// Crea un nuovo esercizio personalizzato, aggiorna la UI e salva su disco.
+  Future<void> aggiungiEsercizio({
+    required String nome,
+    required CategoriaEsercizio categoria,
+    required TipoMisura tipoMisura,
+  }) async {
+    final nuovo = Esercizio(
+      id: 'custom_${DateTime.now().millisecondsSinceEpoch}',
+      nome: nome.trim(),
+      categoria: categoria,
+      tipoMisura: tipoMisura,
+      isPredefinito: false,
+    );
+
+    _esercizi.add(nuovo);
+    notifyListeners();
+    await _archivio.salvaEsercizi(_esercizi);
+  }
+
+  /// Elimina un esercizio solo se è stato creato dall'utente (non predefinito).
+  Future<void> eliminaEsercizio(String id) async {
+    _esercizi.removeWhere((e) => e.id == id && !e.isPredefinito);
+    notifyListeners();
+    await _archivio.salvaEsercizi(_esercizi);
+  }
+
+  // --- GESTIONE SCHEDE ---
+
+  /// Aggiunge una nuova scheda oppure aggiorna una scheda esistente con lo stesso ID.
+  Future<void> salvaScheda(SchedaAllenamento scheda) async {
+    final indiceEsistente = _schede.indexWhere((s) => s.id == scheda.id);
+
+    if (indiceEsistente >= 0) {
+      // Modifica di una scheda già presente
+      _schede[indiceEsistente] = scheda;
+    } else {
+      // Inserimento di una nuova scheda
+      _schede.add(scheda);
+    }
+
+    notifyListeners();
+    await _archivio.salvaSchede(_schede);
+  }
+
+  /// Elimina una scheda salvata.
+  Future<void> eliminaScheda(String id) async {
+    _schede.removeWhere((s) => s.id == id);
+    notifyListeners();
+    await _archivio.salvaSchede(_schede);
+  }
+
+  // --- GESTIONE SESSIONI (STORICO) ---
+
+  /// Registra una sessione completata in cima allo storico (la più recente per prima).
+  Future<void> salvaSessione(SessioneAllenamento sessione) async {
+    _sessioni.insert(0, sessione);
+    notifyListeners();
+    await _archivio.salvaSessioni(_sessioni);
+  }
+
+  /// Elimina una sessione dallo storico.
+  Future<void> eliminaSessione(String id) async {
+    _sessioni.removeWhere((s) => s.id == id);
+    notifyListeners();
+    await _archivio.salvaSessioni(_sessioni);
+  }
+}
