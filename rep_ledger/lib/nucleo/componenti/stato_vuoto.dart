@@ -1,0 +1,1 @@
+// Messaggio quando una lista è vuota
