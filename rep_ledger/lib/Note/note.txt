@@ -22,3 +22,7 @@
 -I file app_it.arb e app_en.arb (i dizionari)
     L'estensione .arb significa Application Resource Bundle:
     è un formato standard basato su JSON usato da Google per le traduzioni.
+
+-tema_app.dart (L'estetica):
+    Centralizza colori, bordi e stili per la modalità scura e chiara usando Material 3, 
+    evitando di ripetere stili dentro ogni singolo widget.

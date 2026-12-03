@@ -1,0 +1,3 @@
+schermata_principale.dart (La navigazione responsive):
+    Usa LayoutBuilder per adattare l'interfaccia alla dimensione dello schermo
+    (barra inferiore su smartphone, barra laterale su Web/tablet) e gestisce il cambio tra le 4 pagine principali.

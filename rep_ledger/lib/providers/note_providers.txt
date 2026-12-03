@@ -1,3 +1,8 @@
 lib/providers/allenamento_provider.dart
     Espone i dati alle schermate e offre i metodi per aggiungere, modificare o eliminare 
     esercizi, schede e sessioni, salvando tutto automaticamente
+
+
+impostazioni_provider.dart (Le preferenze):
+    Gestisce e salva su disco (SharedPreferences) il tema e la lingua attivi, avvisando tutta l'app con notifyListeners()
+    appena vengono modificati.
