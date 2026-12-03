@@ -1,0 +1,17 @@
+esercizio.dart (Il catalogo):
+    Definisce il singolo esercizio (nome, gruppo muscolare con CategoriaEsercizio, 
+    misura a ripetizioni o secondi con TipoMisura)
+    e contiene la lista degli esercizi precaricati al primo avvio (catalogoIniziale).
+
+scheda.dart (Il piano teorico):
+    Rappresenta una scheda creata dall'utente (SchedaAllenamento) 
+    e gli obiettivi da raggiungere per ogni esercizio al suo interno
+    (EsercizioScheda: serie, rep/sec target, peso consigliato, pausa e note).
+
+sessione.dart (Il diario reale):
+    Registra un allenamento effettivamente svolto (SessioneAllenamento) da mostrare nello storico,
+    salvando per ogni esercizio (EsercizioSessione) 
+    i dati reali delle singole serie (SerieRegistrata: rep/sec eseguiti, peso usato e spunta di completamento).
+
+Tutti e tre i modelli includono i metodi toJson() (per trasformare gli oggetti Dart in testo salvabile offline) 
+e fromJson() (per ricostruire gli oggetti quando riapri l'app).
