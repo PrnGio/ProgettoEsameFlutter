@@ -151,4 +151,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get nessunEsercizioAllenamento =>
       'No exercises added yet. Tap + to start!';
+
+  @override
+  String get fraseDelGiorno => 'Motivational quote';
+
+  @override
+  String get avviaAllenamento => 'Start workout';
+
+  @override
+  String get avviaDaScheda => 'Start from plan';
+
+  @override
+  String get scegliScheda => 'Choose a workout plan';
+
+  @override
+  String get nessunaSchedaDisponibile =>
+      'No plans created yet. Go to Workouts to create one!';
+
+  @override
+  String get storicoAllenamenti => 'Recent workouts';
+
+  @override
+  String get nessunAllenamento => 'No workouts logged yet. Start today!';
 }

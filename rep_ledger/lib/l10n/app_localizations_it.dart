@@ -152,4 +152,26 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get nessunEsercizioAllenamento =>
       'Nessun esercizio inserito. Tocca + per iniziare!';
+
+  @override
+  String get fraseDelGiorno => 'Frase motivazionale';
+
+  @override
+  String get avviaAllenamento => 'Inizia allenamento';
+
+  @override
+  String get avviaDaScheda => 'Avvia da scheda';
+
+  @override
+  String get scegliScheda => 'Scegli una scheda';
+
+  @override
+  String get nessunaSchedaDisponibile =>
+      'Nessuna scheda creata. Vai nella sezione Schede per crearne una!';
+
+  @override
+  String get storicoAllenamenti => 'Ultimi allenamenti';
+
+  @override
+  String get nessunAllenamento => 'Nessun allenamento registrato. Inizia oggi!';
 }

@@ -5,6 +5,7 @@ import 'package:rep_ledger/l10n/app_localizations.dart';
 import 'package:rep_ledger/schermate/schermata_esercizi.dart';
 import 'package:rep_ledger/schermate/schermata_impostazioni.dart';
 import 'package:rep_ledger/schermate/schermata_schede.dart';
+import 'package:rep_ledger/schermate/schermata_home.dart';
 
 /// Contenitore principale dell'app che gestisce la navigazione tra le 4 sezioni
 /// e adatta il layout in base alla larghezza dello schermo (Responsive Design).
@@ -26,7 +27,7 @@ class _SchermataPrincipaleState extends State<SchermataPrincipale> {
 
     // Elenco delle 4 schermate corrispondenti alle 4 voci del menu
     final schermate = <Widget>[
-      _SegnapostoSchermata(titolo: l10n.navHome, icona: Icons.home_rounded),
+      const SchermataHome(),
       const SchermataEsercizi(),
       const SchermataSchede(),
       const SchermataImpostazioni(),
@@ -121,31 +122,6 @@ class _SchermataPrincipaleState extends State<SchermataPrincipale> {
           ),
         );
       },
-    );
-  }
-}
-
-/// Widget privato (inizia con '_') usato temporaneamente finché non creiamo le schermate vere.
-class _SegnapostoSchermata extends StatelessWidget {
-  final String titolo;
-  final IconData icona;
-
-  const _SegnapostoSchermata({required this.titolo, required this.icona});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(titolo)),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icona, size: 56, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 12),
-            Text(titolo, style: Theme.of(context).textTheme.headlineSmall),
-          ],
-        ),
-      ),
     );
   }
 }

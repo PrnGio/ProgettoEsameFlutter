@@ -54,5 +54,14 @@
   "terminaAllenamento": "Termina",
   "aggiungiSerie": "Aggiungi serie",
   "allenamentoSalvato": "Allenamento salvato nello storico!",
-  "nessunEsercizioAllenamento": "Nessun esercizio inserito. Tocca + per iniziare!"
+  "nessunEsercizioAllenamento": "Nessun esercizio inserito. Tocca + per iniziare!",
+
+  "@@x-home": "--- SCHERMATA HOME ---",
+  "fraseDelGiorno": "Frase motivazionale",
+  "avviaAllenamento": "Inizia allenamento",
+  "avviaDaScheda": "Avvia da scheda",
+  "scegliScheda": "Scegli una scheda",
+  "nessunaSchedaDisponibile": "Nessuna scheda creata. Vai nella sezione Schede per crearne una!",
+  "storicoAllenamenti": "Ultimi allenamenti",
+  "nessunAllenamento": "Nessun allenamento registrato. Inizia oggi!"
 }

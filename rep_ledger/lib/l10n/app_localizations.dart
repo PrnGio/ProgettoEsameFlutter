@@ -379,6 +379,48 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Nessun esercizio inserito. Tocca + per iniziare!'**
   String get nessunEsercizioAllenamento;
+
+  /// No description provided for @fraseDelGiorno.
+  ///
+  /// In it, this message translates to:
+  /// **'Frase motivazionale'**
+  String get fraseDelGiorno;
+
+  /// No description provided for @avviaAllenamento.
+  ///
+  /// In it, this message translates to:
+  /// **'Inizia allenamento'**
+  String get avviaAllenamento;
+
+  /// No description provided for @avviaDaScheda.
+  ///
+  /// In it, this message translates to:
+  /// **'Avvia da scheda'**
+  String get avviaDaScheda;
+
+  /// No description provided for @scegliScheda.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli una scheda'**
+  String get scegliScheda;
+
+  /// No description provided for @nessunaSchedaDisponibile.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna scheda creata. Vai nella sezione Schede per crearne una!'**
+  String get nessunaSchedaDisponibile;
+
+  /// No description provided for @storicoAllenamenti.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultimi allenamenti'**
+  String get storicoAllenamenti;
+
+  /// No description provided for @nessunAllenamento.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun allenamento registrato. Inizia oggi!'**
+  String get nessunAllenamento;
 }
 
 class _AppLocalizationsDelegate

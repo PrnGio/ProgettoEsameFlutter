@@ -45,10 +45,18 @@
   "labelPausaSec": "Rest (sec)",
   "labelNote": "Notes (optional)",
   "noteHint": "E.g. Keep the same weight until you hit 3x8",
-  
+
   "sessioneLibera": "Free workout",
   "terminaAllenamento": "Finish",
   "aggiungiSerie": "Add set",
   "allenamentoSalvato": "Workout saved to history!",
-  "nessunEsercizioAllenamento": "No exercises added yet. Tap + to start!"
+  "nessunEsercizioAllenamento": "No exercises added yet. Tap + to start!",
+
+  "fraseDelGiorno": "Motivational quote",
+  "avviaAllenamento": "Start workout",
+  "avviaDaScheda": "Start from plan",
+  "scegliScheda": "Choose a workout plan",
+  "nessunaSchedaDisponibile": "No plans created yet. Go to Workouts to create one!",
+  "storicoAllenamenti": "Recent workouts",
+  "nessunAllenamento": "No workouts logged yet. Start today!"
 }
