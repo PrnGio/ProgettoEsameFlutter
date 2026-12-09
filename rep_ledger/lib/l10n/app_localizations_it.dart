@@ -23,4 +23,52 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get navImpostazioni => 'Impostazioni';
+
+  @override
+  String get catTutte => 'Tutte';
+
+  @override
+  String get catPetto => 'Petto';
+
+  @override
+  String get catSchiena => 'Schiena';
+
+  @override
+  String get catGambe => 'Gambe';
+
+  @override
+  String get catSpalle => 'Spalle';
+
+  @override
+  String get catBraccia => 'Braccia';
+
+  @override
+  String get catAddome => 'Addome';
+
+  @override
+  String get tipoRipetizioni => 'A ripetizioni';
+
+  @override
+  String get tipoTempo => 'A tempo (sec)';
+
+  @override
+  String get nuovoEsercizio => 'Nuovo esercizio';
+
+  @override
+  String get nomeEsercizioHint => 'Nome esercizio (es. Dip alle parallele)';
+
+  @override
+  String get selezionaCategoria => 'Categoria muscolare';
+
+  @override
+  String get selezionaTipo => 'Modalità di esecuzione';
+
+  @override
+  String get annulla => 'Annulla';
+
+  @override
+  String get salva => 'Salva';
+
+  @override
+  String get nessunEsercizio => 'Nessun esercizio in questa categoria';
 }

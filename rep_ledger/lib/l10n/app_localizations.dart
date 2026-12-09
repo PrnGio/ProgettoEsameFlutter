@@ -127,6 +127,102 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Impostazioni'**
   String get navImpostazioni;
+
+  /// No description provided for @catTutte.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutte'**
+  String get catTutte;
+
+  /// No description provided for @catPetto.
+  ///
+  /// In it, this message translates to:
+  /// **'Petto'**
+  String get catPetto;
+
+  /// No description provided for @catSchiena.
+  ///
+  /// In it, this message translates to:
+  /// **'Schiena'**
+  String get catSchiena;
+
+  /// No description provided for @catGambe.
+  ///
+  /// In it, this message translates to:
+  /// **'Gambe'**
+  String get catGambe;
+
+  /// No description provided for @catSpalle.
+  ///
+  /// In it, this message translates to:
+  /// **'Spalle'**
+  String get catSpalle;
+
+  /// No description provided for @catBraccia.
+  ///
+  /// In it, this message translates to:
+  /// **'Braccia'**
+  String get catBraccia;
+
+  /// No description provided for @catAddome.
+  ///
+  /// In it, this message translates to:
+  /// **'Addome'**
+  String get catAddome;
+
+  /// No description provided for @tipoRipetizioni.
+  ///
+  /// In it, this message translates to:
+  /// **'A ripetizioni'**
+  String get tipoRipetizioni;
+
+  /// No description provided for @tipoTempo.
+  ///
+  /// In it, this message translates to:
+  /// **'A tempo (sec)'**
+  String get tipoTempo;
+
+  /// No description provided for @nuovoEsercizio.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo esercizio'**
+  String get nuovoEsercizio;
+
+  /// No description provided for @nomeEsercizioHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome esercizio (es. Dip alle parallele)'**
+  String get nomeEsercizioHint;
+
+  /// No description provided for @selezionaCategoria.
+  ///
+  /// In it, this message translates to:
+  /// **'Categoria muscolare'**
+  String get selezionaCategoria;
+
+  /// No description provided for @selezionaTipo.
+  ///
+  /// In it, this message translates to:
+  /// **'Modalità di esecuzione'**
+  String get selezionaTipo;
+
+  /// No description provided for @annulla.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla'**
+  String get annulla;
+
+  /// No description provided for @salva.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva'**
+  String get salva;
+
+  /// No description provided for @nessunEsercizio.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun esercizio in questa categoria'**
+  String get nessunEsercizio;
 }
 
 class _AppLocalizationsDelegate

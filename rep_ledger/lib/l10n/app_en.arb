@@ -4,5 +4,22 @@
   "navHome": "Home",
   "navEsercizi": "Exercises",
   "navSchede": "Workouts",
-  "navImpostazioni": "Settings"
+  "navImpostazioni": "Settings",
+
+  "catTutte": "All",
+  "catPetto": "Chest",
+  "catSchiena": "Back",
+  "catGambe": "Legs",
+  "catSpalle": "Shoulders",
+  "catBraccia": "Arms",
+  "catAddome": "Core",
+  "tipoRipetizioni": "Reps based",
+  "tipoTempo": "Time based (sec)",
+  "nuovoEsercizio": "New exercise",
+  "nomeEsercizioHint": "Exercise name (e.g. Parallel bar dips)",
+  "selezionaCategoria": "Muscle group",
+  "selezionaTipo": "Tracking mode",
+  "annulla": "Cancel",
+  "salva": "Save",
+  "nessunEsercizio": "No exercises in this category"
 }

@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:rep_ledger/l10n/app_localizations.dart';
+import 'package:rep_ledger/schermate/schermata_esercizi.dart';
 
 /// Contenitore principale dell'app che gestisce la navigazione tra le 4 sezioni
 /// e adatta il layout in base alla larghezza dello schermo (Responsive Design).
@@ -24,7 +25,7 @@ class _SchermataPrincipaleState extends State<SchermataPrincipale> {
     // Elenco delle 4 schermate corrispondenti alle 4 voci del menu
     final schermate = <Widget>[
       _SegnapostoSchermata(titolo: l10n.navHome, icona: Icons.home_rounded),
-      _SegnapostoSchermata(titolo: l10n.navEsercizi, icona: Icons.fitness_center_rounded),
+      const SchermataEsercizi(),
       _SegnapostoSchermata(titolo: l10n.navSchede, icona: Icons.list_alt_rounded),
       _SegnapostoSchermata(titolo: l10n.navImpostazioni, icona: Icons.settings_rounded),
     ];

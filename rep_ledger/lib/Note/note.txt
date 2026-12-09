@@ -6,6 +6,7 @@
 
 -comandi utili terminale
     Termina eventuali processi Dart bloccati nel terminale PowerShell: taskkill /F /IM dart.exe
+    flutter gen-l10n rignera subito classse con traduzioni
 
 
 

@@ -4,5 +4,23 @@
   "navHome": "Home",
   "navEsercizi": "Esercizi",
   "navSchede": "Schede",
-  "navImpostazioni": "Impostazioni"
+  "navImpostazioni": "Impostazioni",
+
+  "@@x-esercizi": "--- SCHERMATA ESERCIZI ---",
+  "catTutte": "Tutte",
+  "catPetto": "Petto",
+  "catSchiena": "Schiena",
+  "catGambe": "Gambe",
+  "catSpalle": "Spalle",
+  "catBraccia": "Braccia",
+  "catAddome": "Addome",
+  "tipoRipetizioni": "A ripetizioni",
+  "tipoTempo": "A tempo (sec)",
+  "nuovoEsercizio": "Nuovo esercizio",
+  "nomeEsercizioHint": "Nome esercizio (es. Dip alle parallele)",
+  "selezionaCategoria": "Categoria muscolare",
+  "selezionaTipo": "Modalità di esecuzione",
+  "annulla": "Annulla",
+  "salva": "Salva",
+  "nessunEsercizio": "Nessun esercizio in questa categoria"
 }
