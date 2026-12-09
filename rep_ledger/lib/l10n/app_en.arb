@@ -29,5 +29,20 @@
   "impLingua": "App language",
   "impLinguaDesc": "Choose the interface language",
   "linguaItaliano": "Italiano",
-  "linguaInglese": "English"
+  "linguaInglese": "English",
+
+  "nuovaScheda": "New workout plan",
+  "modificaScheda": "Edit workout plan",
+  "nessunaScheda": "No workout plans yet",
+  "nessunaSchedaDesc": "Tap the + button to create your first workout plan",
+  "nomeSchedaHint": "Plan name (e.g. Push Day A)",
+  "aggiungiEsercizio": "Add exercise",
+  "selezionaEsercizio": "Select exercise",
+  "labelSerie": "Sets",
+  "labelRep": "Reps",
+  "labelSec": "Seconds",
+  "labelPesoKg": "Weight (kg)",
+  "labelPausaSec": "Rest (sec)",
+  "labelNote": "Notes (optional)",
+  "noteHint": "E.g. Keep the same weight until you hit 3x8"
 }

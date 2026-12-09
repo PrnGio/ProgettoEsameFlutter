@@ -93,4 +93,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get linguaInglese => 'English';
+
+  @override
+  String get nuovaScheda => 'Nuova scheda';
+
+  @override
+  String get modificaScheda => 'Modifica scheda';
+
+  @override
+  String get nessunaScheda => 'Nessuna scheda salvata';
+
+  @override
+  String get nessunaSchedaDesc =>
+      'Tocca il pulsante + per creare la tua prima scheda di allenamento';
+
+  @override
+  String get nomeSchedaHint => 'Nome scheda (es. Scheda A - Spinta)';
+
+  @override
+  String get aggiungiEsercizio => 'Aggiungi esercizio';
+
+  @override
+  String get selezionaEsercizio => 'Scegli esercizio';
+
+  @override
+  String get labelSerie => 'Serie';
+
+  @override
+  String get labelRep => 'Ripetizioni';
+
+  @override
+  String get labelSec => 'Secondi';
+
+  @override
+  String get labelPesoKg => 'Peso (kg)';
+
+  @override
+  String get labelPausaSec => 'Pausa (sec)';
+
+  @override
+  String get labelNote => 'Note (opzionale)';
+
+  @override
+  String get noteHint => 'Es. Tieni lo stesso peso finché non chiudi 3x8';
 }

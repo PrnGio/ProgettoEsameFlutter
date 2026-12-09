@@ -92,4 +92,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linguaInglese => 'English';
+
+  @override
+  String get nuovaScheda => 'New workout plan';
+
+  @override
+  String get modificaScheda => 'Edit workout plan';
+
+  @override
+  String get nessunaScheda => 'No workout plans yet';
+
+  @override
+  String get nessunaSchedaDesc =>
+      'Tap the + button to create your first workout plan';
+
+  @override
+  String get nomeSchedaHint => 'Plan name (e.g. Push Day A)';
+
+  @override
+  String get aggiungiEsercizio => 'Add exercise';
+
+  @override
+  String get selezionaEsercizio => 'Select exercise';
+
+  @override
+  String get labelSerie => 'Sets';
+
+  @override
+  String get labelRep => 'Reps';
+
+  @override
+  String get labelSec => 'Seconds';
+
+  @override
+  String get labelPesoKg => 'Weight (kg)';
+
+  @override
+  String get labelPausaSec => 'Rest (sec)';
+
+  @override
+  String get labelNote => 'Notes (optional)';
+
+  @override
+  String get noteHint => 'E.g. Keep the same weight until you hit 3x8';
 }

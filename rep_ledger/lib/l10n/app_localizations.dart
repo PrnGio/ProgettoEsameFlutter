@@ -265,6 +265,90 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'English'**
   String get linguaInglese;
+
+  /// No description provided for @nuovaScheda.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuova scheda'**
+  String get nuovaScheda;
+
+  /// No description provided for @modificaScheda.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica scheda'**
+  String get modificaScheda;
+
+  /// No description provided for @nessunaScheda.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna scheda salvata'**
+  String get nessunaScheda;
+
+  /// No description provided for @nessunaSchedaDesc.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca il pulsante + per creare la tua prima scheda di allenamento'**
+  String get nessunaSchedaDesc;
+
+  /// No description provided for @nomeSchedaHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome scheda (es. Scheda A - Spinta)'**
+  String get nomeSchedaHint;
+
+  /// No description provided for @aggiungiEsercizio.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi esercizio'**
+  String get aggiungiEsercizio;
+
+  /// No description provided for @selezionaEsercizio.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli esercizio'**
+  String get selezionaEsercizio;
+
+  /// No description provided for @labelSerie.
+  ///
+  /// In it, this message translates to:
+  /// **'Serie'**
+  String get labelSerie;
+
+  /// No description provided for @labelRep.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripetizioni'**
+  String get labelRep;
+
+  /// No description provided for @labelSec.
+  ///
+  /// In it, this message translates to:
+  /// **'Secondi'**
+  String get labelSec;
+
+  /// No description provided for @labelPesoKg.
+  ///
+  /// In it, this message translates to:
+  /// **'Peso (kg)'**
+  String get labelPesoKg;
+
+  /// No description provided for @labelPausaSec.
+  ///
+  /// In it, this message translates to:
+  /// **'Pausa (sec)'**
+  String get labelPausaSec;
+
+  /// No description provided for @labelNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Note (opzionale)'**
+  String get labelNote;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Es. Tieni lo stesso peso finché non chiudi 3x8'**
+  String get noteHint;
 }
 
 class _AppLocalizationsDelegate

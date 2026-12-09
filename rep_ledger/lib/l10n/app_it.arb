@@ -31,5 +31,21 @@
   "impLingua": "Lingua applicazione",
   "impLinguaDesc": "Scegli la lingua dell'interfaccia",
   "linguaItaliano": "Italiano",
-  "linguaInglese": "English"
+  "linguaInglese": "English",
+
+  "@@x-schede": "--- SCHERMATA SCHEDE ---",
+  "nuovaScheda": "Nuova scheda",
+  "modificaScheda": "Modifica scheda",
+  "nessunaScheda": "Nessuna scheda salvata",
+  "nessunaSchedaDesc": "Tocca il pulsante + per creare la tua prima scheda di allenamento",
+  "nomeSchedaHint": "Nome scheda (es. Scheda A - Spinta)",
+  "aggiungiEsercizio": "Aggiungi esercizio",
+  "selezionaEsercizio": "Scegli esercizio",
+  "labelSerie": "Serie",
+  "labelRep": "Ripetizioni",
+  "labelSec": "Secondi",
+  "labelPesoKg": "Peso (kg)",
+  "labelPausaSec": "Pausa (sec)",
+  "labelNote": "Note (opzionale)",
+  "noteHint": "Es. Tieni lo stesso peso finché non chiudi 3x8"
 }
