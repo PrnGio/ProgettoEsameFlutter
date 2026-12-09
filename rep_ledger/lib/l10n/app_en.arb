@@ -21,5 +21,13 @@
   "selezionaTipo": "Tracking mode",
   "annulla": "Cancel",
   "salva": "Save",
-  "nessunEsercizio": "No exercises in this category"
+  "nessunEsercizio": "No exercises in this category",
+
+  "impAspetto": "Appearance",
+  "impTemaScuro": "Dark mode",
+  "impTemaScuroDesc": "Enable dark theme to reduce eye strain",
+  "impLingua": "App language",
+  "impLinguaDesc": "Choose the interface language",
+  "linguaItaliano": "Italiano",
+  "linguaInglese": "English"
 }

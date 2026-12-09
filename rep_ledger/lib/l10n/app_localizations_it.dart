@@ -71,4 +71,26 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nessunEsercizio => 'Nessun esercizio in questa categoria';
+
+  @override
+  String get impAspetto => 'Aspetto';
+
+  @override
+  String get impTemaScuro => 'Modalità scura';
+
+  @override
+  String get impTemaScuroDesc =>
+      'Attiva il tema scuro per ridurre l\'affaticamento visivo';
+
+  @override
+  String get impLingua => 'Lingua applicazione';
+
+  @override
+  String get impLinguaDesc => 'Scegli la lingua dell\'interfaccia';
+
+  @override
+  String get linguaItaliano => 'Italiano';
+
+  @override
+  String get linguaInglese => 'English';
 }

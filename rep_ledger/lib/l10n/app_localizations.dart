@@ -223,6 +223,48 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Nessun esercizio in questa categoria'**
   String get nessunEsercizio;
+
+  /// No description provided for @impAspetto.
+  ///
+  /// In it, this message translates to:
+  /// **'Aspetto'**
+  String get impAspetto;
+
+  /// No description provided for @impTemaScuro.
+  ///
+  /// In it, this message translates to:
+  /// **'Modalità scura'**
+  String get impTemaScuro;
+
+  /// No description provided for @impTemaScuroDesc.
+  ///
+  /// In it, this message translates to:
+  /// **'Attiva il tema scuro per ridurre l\'affaticamento visivo'**
+  String get impTemaScuroDesc;
+
+  /// No description provided for @impLingua.
+  ///
+  /// In it, this message translates to:
+  /// **'Lingua applicazione'**
+  String get impLingua;
+
+  /// No description provided for @impLinguaDesc.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli la lingua dell\'interfaccia'**
+  String get impLinguaDesc;
+
+  /// No description provided for @linguaItaliano.
+  ///
+  /// In it, this message translates to:
+  /// **'Italiano'**
+  String get linguaItaliano;
+
+  /// No description provided for @linguaInglese.
+  ///
+  /// In it, this message translates to:
+  /// **'English'**
+  String get linguaInglese;
 }
 
 class _AppLocalizationsDelegate

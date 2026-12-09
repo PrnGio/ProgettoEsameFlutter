@@ -22,5 +22,14 @@
   "selezionaTipo": "Modalità di esecuzione",
   "annulla": "Annulla",
   "salva": "Salva",
-  "nessunEsercizio": "Nessun esercizio in questa categoria"
+  "nessunEsercizio": "Nessun esercizio in questa categoria",
+
+  "@@x-impostazioni": "--- SCHERMATA IMPOSTAZIONI ---",
+  "impAspetto": "Aspetto",
+  "impTemaScuro": "Modalità scura",
+  "impTemaScuroDesc": "Attiva il tema scuro per ridurre l'affaticamento visivo",
+  "impLingua": "Lingua applicazione",
+  "impLinguaDesc": "Scegli la lingua dell'interfaccia",
+  "linguaItaliano": "Italiano",
+  "linguaInglese": "English"
 }
