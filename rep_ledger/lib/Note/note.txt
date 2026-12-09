@@ -27,3 +27,11 @@
 -tema_app.dart (L'estetica):
     Centralizza colori, bordi e stili per la modalità scura e chiara usando Material 3, 
     evitando di ripetere stili dentro ogni singolo widget.
+
+
+-ARCHITETTURA GENERALE E FUNZIONI VARIE
+    devo implementare schermata_schede Mostra le schede create (vuota all'inizio) e permette di crearne, modificarne o eliminarne una inserendo nome ed esercizi (serie, rep o secondi, peso, pausa e note)
+    schermata_allenamento gestisce i log di una scheda avviata o sessione libera e permette di tenere traccia dei pesi rep rempo ecc...
+    servizio_frasi chiamata get per frase motivazionale del giorno collegandomi con http
+    schermata_home aggiunge il riquadro per mostrare frase motivazionale i pulsanti per avviare da scheda o inizializzare una sessione libera storico allenamenti slavati
+    
