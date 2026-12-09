@@ -1,5 +1,6 @@
 // Definisce le categorie muscolari, il tipo di misura (ripetizioni o tempo in secondi),
 // la classe Esercizio e la lista degli esercizi predefiniti già pronti all'avvio
+import 'package:flutter/material.dart';
 enum CategoriaEsercizio {
   petto,
   schiena,
@@ -86,4 +87,24 @@ class Esercizio {
     Esercizio(id: 'es_14', nome: 'Plank', categoria: CategoriaEsercizio.addome, tipoMisura: TipoMisura.tempo, isPredefinito: true),
     Esercizio(id: 'es_15', nome: 'Crunch a terra', categoria: CategoriaEsercizio.addome, tipoMisura: TipoMisura.ripetizioni, isPredefinito: true),
   ];
+}
+/// Associa un'icona e un colore distintivo a ciascun distretto muscolare.
+extension StileCategoria on CategoriaEsercizio {
+  IconData get icona => switch (this) {
+        CategoriaEsercizio.petto => Icons.fitness_center_rounded,
+        CategoriaEsercizio.schiena => Icons.rowing_rounded,
+        CategoriaEsercizio.gambe => Icons.directions_run_rounded,
+        CategoriaEsercizio.spalle => Icons.keyboard_double_arrow_up_rounded,
+        CategoriaEsercizio.braccia => Icons.bolt_rounded,
+        CategoriaEsercizio.addome => Icons.grid_view_rounded,
+      };
+
+  Color get colore => switch (this) {
+        CategoriaEsercizio.petto => const Color(0xFFEF4444),   // Rosso
+        CategoriaEsercizio.schiena => const Color(0xFF3B82F6), // Blu
+        CategoriaEsercizio.gambe => const Color(0xFF10B981),   // Verde
+        CategoriaEsercizio.spalle => const Color(0xFFF97316),  // Arancio
+        CategoriaEsercizio.braccia => const Color(0xFFA855F7), // Viola
+        CategoriaEsercizio.addome => const Color(0xFF06B6D4),  // Ciano
+      };
 }
