@@ -7,6 +7,7 @@ import 'package:rep_ledger/providers/allenamento_provider.dart';
 import 'package:rep_ledger/providers/impostazioni_provider.dart';
 import 'package:rep_ledger/schermate/schermata_allenamento.dart';
 import 'package:rep_ledger/servizi/servizio_frasi.dart';
+import 'package:rep_ledger/modelli/sessione.dart';
 
 /// Schermata principale dell'app: mostra la frase motivazionale via HTTP,
 /// i pulsanti di avvio rapido e lo storico degli allenamenti completati.
@@ -110,6 +111,66 @@ class _SchermataHomeState extends State<SchermataHome> {
     final min = data.minute.toString().padLeft(2, '0');
     return '$g/$m/${data.year} • $h:$min';
   }
+
+  /// Apre una finestra con il riepilogo completo di esercizi, serie e pesi svolti.
+void _mostraDettaglioSessione(
+  SessioneAllenamento sessione,
+  AllenamentoProvider provider,
+  AppLocalizations l10n,
+) {
+  showDialog(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(sessione.titolo),
+      content: SizedBox(
+        width: 400,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _formattaData(sessione.data),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const Divider(height: 20),
+              ...sessione.esercizi.map((esSessione) {
+                final esercizio =
+                    provider.trovaEsercizioPerId(esSessione.esercizioId);
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        esercizio?.nome ?? esSessione.esercizioId,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 4),
+                      ...esSessione.serie.map((s) {
+                        final stato = s.completata ? '✓' : '•';
+                        return Text(
+                          '$stato Serie ${s.numeroSerie}: ${s.valoreEseguito} '
+                          '${s.pesoUsatoKg > 0 ? '× ${s.pesoUsatoKg} kg' : ''}',
+                        );
+                      }),
+                    ],
+                  ),
+                );
+              }),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: const Text('OK'),
+        ),
+      ],
+    ),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -272,6 +333,7 @@ class _SchermataHomeState extends State<SchermataHome> {
                   return Card(
                     margin: const EdgeInsets.only(bottom: 10),
                     child: ListTile(
+                      onTap: () => _mostraDettaglioSessione(sessione, provider, l10n),
                       leading: CircleAvatar(
                         backgroundColor: Theme.of(context)
                             .colorScheme
