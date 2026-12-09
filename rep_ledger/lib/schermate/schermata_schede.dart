@@ -451,6 +451,11 @@ class _DialogEsercizioSchedaState extends State<_DialogEsercizioScheda> {
                 key: ValueKey(_esercizioId),
                 initialValue: _esercizioId,
                 isExpanded: true,
+                // Uniforma il menu aperto allo stile delle Card dell'app
+                dropdownColor: Theme.of(context).cardTheme.color,
+                borderRadius: BorderRadius.circular(12),
+                elevation: 2,
+                menuMaxHeight: 300,
                 decoration:
                     InputDecoration(labelText: l10n.selezionaEsercizio),
                 items: eserciziFiltrati.map((es) {
