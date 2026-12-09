@@ -406,6 +406,22 @@ class _DialogEsercizioSchedaState extends State<_DialogEsercizioScheda> {
     final esercizioAttivo = provider.trovaEsercizioPerId(_esercizioId);
     final isTempo = esercizioAttivo?.tipoMisura == TipoMisura.tempo;
 
+    final isDesktop = MediaQuery.sizeOf(context).width >= 600;
+    final filtri = <Widget>[
+      ChoiceChip(
+        label: Text(l10n.catTutte),
+        selected: _categoriaFiltro == null,
+        onSelected: (_) => _cambiaFiltro(null, provider.esercizi),
+      ),
+      ...CategoriaEsercizio.values.map((cat) {
+        return ChoiceChip(
+          label: Text(_etichettaCategoria(cat, l10n)),
+          selected: _categoriaFiltro == cat,
+          onSelected: (_) => _cambiaFiltro(cat, provider.esercizi),
+        );
+      }),
+    ];
+
     return AlertDialog(
       title: Text(l10n.aggiungiEsercizio),
       content: SizedBox(
@@ -415,34 +431,25 @@ class _DialogEsercizioSchedaState extends State<_DialogEsercizioScheda> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // --- FILTRI RAPIDI PER CATEGORIA ---
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: ChoiceChip(
-                        label: Text(l10n.catTutte),
-                        selected: _categoriaFiltro == null,
-                        onSelected: (_) =>
-                            _cambiaFiltro(null, provider.esercizi),
-                      ),
-                    ),
-                    ...CategoriaEsercizio.values.map((cat) {
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 6),
-                        child: ChoiceChip(
-                          label: Text(_etichettaCategoria(cat, l10n)),
-                          selected: _categoriaFiltro == cat,
-                          onSelected: (_) =>
-                              _cambiaFiltro(cat, provider.esercizi),
-                        ),
-                      );
-                    }),
-                  ],
+              // --- FILTRI RAPIDI PER CATEGORIA (Griglia su PC, scorrimento su mobile) ---
+              if (isDesktop)
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: filtri,
+                )
+              else
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: filtri
+                        .map((chip) => Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: chip,
+                            ))
+                        .toList(),
+                  ),
                 ),
-              ),
               const SizedBox(height: 12),
 
               // --- MENU A TENDINA FILTRATO ---
