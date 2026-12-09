@@ -90,13 +90,13 @@ class _SchermataEserciziState extends State<SchermataEsercizi> {
                       return Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: FilterChip(
-                          avatar: Icon(categoria.icona, size: 18, color: categoria.colore),
-                          label: Text(_etichettaCategoria(categoria, l10n)),
-                          selected: _categoriaSelezionata == categoria,
-                          onSelected: (_) {
-                            setState(() => _categoriaSelezionata = categoria);
-                          },
-                        ),
+                        avatar: categoria.icona(size: 18),
+                        label: Text(_etichettaCategoria(categoria, l10n)),
+                        selected: _categoriaSelezionata == categoria,
+                        onSelected: (_) {
+                          setState(() => _categoriaSelezionata = categoria);
+                        },
+                      ),
                       );
                     }),
                   ],
@@ -120,12 +120,8 @@ class _SchermataEserciziState extends State<SchermataEsercizi> {
                             margin: const EdgeInsets.only(bottom: 10),
                             child: ListTile(
                               leading: CircleAvatar(
-                                backgroundColor:
-                                    coloreCat.withValues(alpha: 0.16),
-                                child: Icon(
-                                  esercizio.categoria.icona,
-                                  color: coloreCat,
-                                ),
+                                backgroundColor: coloreCat.withValues(alpha: 0.16),
+                                child: esercizio.categoria.icona(),
                               ),
                               title: Text(
                                 esercizio.nome,

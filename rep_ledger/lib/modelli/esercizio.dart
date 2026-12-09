@@ -1,6 +1,7 @@
 // Definisce le categorie muscolari, il tipo di misura (ripetizioni o tempo in secondi),
 // la classe Esercizio e la lista degli esercizi predefiniti già pronti all'avvio
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
 enum CategoriaEsercizio {
   petto,
   schiena,
@@ -88,17 +89,8 @@ class Esercizio {
     Esercizio(id: 'es_15', nome: 'Crunch a terra', categoria: CategoriaEsercizio.addome, tipoMisura: TipoMisura.ripetizioni, isPredefinito: true),
   ];
 }
-/// Associa un'icona e un colore distintivo a ciascun distretto muscolare.
+/// Associa colore e icona dedicata a ciascun distretto muscolare.
 extension StileCategoria on CategoriaEsercizio {
-  IconData get icona => switch (this) {
-        CategoriaEsercizio.petto => Icons.fitness_center_rounded,
-        CategoriaEsercizio.schiena => Icons.rowing_rounded,
-        CategoriaEsercizio.gambe => Icons.directions_run_rounded,
-        CategoriaEsercizio.spalle => Icons.keyboard_double_arrow_up_rounded,
-        CategoriaEsercizio.braccia => Icons.bolt_rounded,
-        CategoriaEsercizio.addome => Icons.grid_view_rounded,
-      };
-
   Color get colore => switch (this) {
         CategoriaEsercizio.petto => const Color(0xFFEF4444),   // Rosso
         CategoriaEsercizio.schiena => const Color(0xFF3B82F6), // Blu
@@ -107,4 +99,21 @@ extension StileCategoria on CategoriaEsercizio {
         CategoriaEsercizio.braccia => const Color(0xFFA855F7), // Viola
         CategoriaEsercizio.addome => const Color(0xFF06B6D4),  // Ciano
       };
+
+  Widget icona({double size = 22}) {
+    final datiIcona = switch (this) {
+      CategoriaEsercizio.petto => HugeIcons.strokeRoundedBodyArmor,
+      CategoriaEsercizio.schiena => HugeIcons.strokeRoundedBackMuscleBody,
+      CategoriaEsercizio.gambe => HugeIcons.strokeRoundedBodyPartLeg,
+      CategoriaEsercizio.spalle => HugeIcons.strokeRoundedShoulder,
+      CategoriaEsercizio.braccia => HugeIcons.strokeRoundedBodyPartMuscle,
+      CategoriaEsercizio.addome => HugeIcons.strokeRoundedBodyPartSixPack,
+    };
+
+    return HugeIcon(
+      icon: datiIcona,
+      color: colore,
+      size: size,
+    );
+  }
 }
