@@ -44,5 +44,11 @@
   "labelPesoKg": "Weight (kg)",
   "labelPausaSec": "Rest (sec)",
   "labelNote": "Notes (optional)",
-  "noteHint": "E.g. Keep the same weight until you hit 3x8"
+  "noteHint": "E.g. Keep the same weight until you hit 3x8",
+  
+  "sessioneLibera": "Free workout",
+  "terminaAllenamento": "Finish",
+  "aggiungiSerie": "Add set",
+  "allenamentoSalvato": "Workout saved to history!",
+  "nessunEsercizioAllenamento": "No exercises added yet. Tap + to start!"
 }

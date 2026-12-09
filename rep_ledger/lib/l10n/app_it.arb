@@ -47,5 +47,12 @@
   "labelPesoKg": "Peso (kg)",
   "labelPausaSec": "Pausa (sec)",
   "labelNote": "Note (opzionale)",
-  "noteHint": "Es. Tieni lo stesso peso finché non chiudi 3x8"
+  "noteHint": "Es. Tieni lo stesso peso finché non chiudi 3x8",
+
+  "@@x-allenamento": "--- SCHERMATA ALLENAMENTO ---",
+  "sessioneLibera": "Sessione libera",
+  "terminaAllenamento": "Termina",
+  "aggiungiSerie": "Aggiungi serie",
+  "allenamentoSalvato": "Allenamento salvato nello storico!",
+  "nessunEsercizioAllenamento": "Nessun esercizio inserito. Tocca + per iniziare!"
 }

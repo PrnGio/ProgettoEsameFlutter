@@ -136,4 +136,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noteHint => 'Es. Tieni lo stesso peso finché non chiudi 3x8';
+
+  @override
+  String get sessioneLibera => 'Sessione libera';
+
+  @override
+  String get terminaAllenamento => 'Termina';
+
+  @override
+  String get aggiungiSerie => 'Aggiungi serie';
+
+  @override
+  String get allenamentoSalvato => 'Allenamento salvato nello storico!';
+
+  @override
+  String get nessunEsercizioAllenamento =>
+      'Nessun esercizio inserito. Tocca + per iniziare!';
 }

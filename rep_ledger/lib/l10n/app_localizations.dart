@@ -349,6 +349,36 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Es. Tieni lo stesso peso finché non chiudi 3x8'**
   String get noteHint;
+
+  /// No description provided for @sessioneLibera.
+  ///
+  /// In it, this message translates to:
+  /// **'Sessione libera'**
+  String get sessioneLibera;
+
+  /// No description provided for @terminaAllenamento.
+  ///
+  /// In it, this message translates to:
+  /// **'Termina'**
+  String get terminaAllenamento;
+
+  /// No description provided for @aggiungiSerie.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi serie'**
+  String get aggiungiSerie;
+
+  /// No description provided for @allenamentoSalvato.
+  ///
+  /// In it, this message translates to:
+  /// **'Allenamento salvato nello storico!'**
+  String get allenamentoSalvato;
+
+  /// No description provided for @nessunEsercizioAllenamento.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun esercizio inserito. Tocca + per iniziare!'**
+  String get nessunEsercizioAllenamento;
 }
 
 class _AppLocalizationsDelegate
