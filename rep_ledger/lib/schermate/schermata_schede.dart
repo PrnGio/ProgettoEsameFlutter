@@ -299,6 +299,7 @@ class _DialogEsercizioScheda extends StatefulWidget {
 }
 
 class _DialogEsercizioSchedaState extends State<_DialogEsercizioScheda> {
+  CategoriaEsercizio? _categoriaFiltro; // null = mostra "Tutte" le categorie
   late String _esercizioId;
   late final TextEditingController _ctrlSerie;
   late final TextEditingController _ctrlTarget;
@@ -309,8 +310,14 @@ class _DialogEsercizioSchedaState extends State<_DialogEsercizioScheda> {
   @override
   void initState() {
     super.initState();
-    final catalogo = context.read<AllenamentoProvider>().esercizi;
-    _esercizioId = widget.esistente?.esercizioId ?? catalogo.first.id;
+    final provider = context.read<AllenamentoProvider>();
+    _esercizioId = widget.esistente?.esercizioId ?? provider.esercizi.first.id;
+
+    // Se stiamo modificando un esercizio esistente, preselezioniamo la sua categoria
+    if (widget.esistente != null) {
+      _categoriaFiltro =
+          provider.trovaEsercizioPerId(widget.esistente!.esercizioId)?.categoria;
+    }
 
     _ctrlSerie = TextEditingController(
       text: (widget.esistente?.serie ?? 3).toString(),
@@ -339,6 +346,39 @@ class _DialogEsercizioSchedaState extends State<_DialogEsercizioScheda> {
     super.dispose();
   }
 
+  String _etichettaCategoria(CategoriaEsercizio cat, AppLocalizations l10n) {
+    return switch (cat) {
+      CategoriaEsercizio.petto => l10n.catPetto,
+      CategoriaEsercizio.schiena => l10n.catSchiena,
+      CategoriaEsercizio.gambe => l10n.catGambe,
+      CategoriaEsercizio.spalle => l10n.catSpalle,
+      CategoriaEsercizio.braccia => l10n.catBraccia,
+      CategoriaEsercizio.addome => l10n.catAddome,
+    };
+  }
+
+  /// Cambia il filtro categoria e seleziona automaticamente il primo esercizio valido
+  /// della nuova lista per evitare errori nel menu a tendina.
+  void _cambiaFiltro(
+    CategoriaEsercizio? nuovaCat,
+    List<Esercizio> tuttiGliEsercizi,
+  ) {
+    final filtrati = nuovaCat == null
+        ? tuttiGliEsercizi
+        : tuttiGliEsercizi.where((e) => e.categoria == nuovaCat).toList();
+
+    setState(() {
+      _categoriaFiltro = nuovaCat;
+      if (filtrati.isNotEmpty && !filtrati.any((e) => e.id == _esercizioId)) {
+        final primo = filtrati.first;
+        _esercizioId = primo.id;
+        if (widget.esistente == null) {
+          _ctrlTarget.text = primo.tipoMisura == TipoMisura.tempo ? '60' : '10';
+        }
+      }
+    });
+  }
+
   void _conferma() {
     final risultato = EsercizioScheda(
       esercizioId: _esercizioId,
@@ -355,97 +395,143 @@ class _DialogEsercizioSchedaState extends State<_DialogEsercizioScheda> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final provider = context.read<AllenamentoProvider>();
+
+    // Filtra gli esercizi in base al chip selezionato
+    final eserciziFiltrati = _categoriaFiltro == null
+        ? provider.esercizi
+        : provider.esercizi
+            .where((e) => e.categoria == _categoriaFiltro)
+            .toList();
+
     final esercizioAttivo = provider.trovaEsercizioPerId(_esercizioId);
     final isTempo = esercizioAttivo?.tipoMisura == TipoMisura.tempo;
 
     return AlertDialog(
       title: Text(l10n.aggiungiEsercizio),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Menu a tendina per scegliere l'esercizio dal catalogo
-            DropdownButtonFormField<String>(
-              initialValue: _esercizioId,
-              isExpanded: true,
-              decoration: InputDecoration(labelText: l10n.selezionaEsercizio),
-              items: provider.esercizi.map((es) {
-                return DropdownMenuItem(
-                  value: es.id,
-                  child: Text(es.nome, overflow: TextOverflow.ellipsis),
-                );
-              }).toList(),
-              onChanged: (nuovoId) {
-                if (nuovoId == null) return;
-                setState(() {
-                  _esercizioId = nuovoId;
-                  // Se l'utente sceglie un esercizio a tempo (es. Plank), suggerisce 60 sec
-                  final scelto = provider.trovaEsercizioPerId(nuovoId);
-                  if (scelto?.tipoMisura == TipoMisura.tempo &&
-                      widget.esistente == null) {
-                    _ctrlTarget.text = '60';
-                  }
-                });
-              },
-            ),
-            const SizedBox(height: 12),
-
-            // Riga 1: Serie e Ripetizioni (oppure Secondi se a tempo)
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _ctrlSerie,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(labelText: l10n.labelSerie),
-                  ),
+      content: SizedBox(
+        width: 400, // Larghezza comoda sia su telefono sia su Web
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // --- FILTRI RAPIDI PER CATEGORIA ---
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: ChoiceChip(
+                        label: Text(l10n.catTutte),
+                        selected: _categoriaFiltro == null,
+                        onSelected: (_) =>
+                            _cambiaFiltro(null, provider.esercizi),
+                      ),
+                    ),
+                    ...CategoriaEsercizio.values.map((cat) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: Text(_etichettaCategoria(cat, l10n)),
+                          selected: _categoriaFiltro == cat,
+                          onSelected: (_) =>
+                              _cambiaFiltro(cat, provider.esercizi),
+                        ),
+                      );
+                    }),
+                  ],
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextField(
-                    controller: _ctrlTarget,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: isTempo ? l10n.labelSec : l10n.labelRep,
+              ),
+              const SizedBox(height: 12),
+
+              // --- MENU A TENDINA FILTRATO ---
+              // La ValueKey aggiorna visivamente il campo quando cambia la categoria
+              DropdownButtonFormField<String>(
+                key: ValueKey(_esercizioId),
+                initialValue: _esercizioId,
+                isExpanded: true,
+                decoration:
+                    InputDecoration(labelText: l10n.selezionaEsercizio),
+                items: eserciziFiltrati.map((es) {
+                  return DropdownMenuItem(
+                    value: es.id,
+                    child: Text(es.nome, overflow: TextOverflow.ellipsis),
+                  );
+                }).toList(),
+                onChanged: (nuovoId) {
+                  if (nuovoId == null) return;
+                  setState(() {
+                    _esercizioId = nuovoId;
+                    final scelto = provider.trovaEsercizioPerId(nuovoId);
+                    if (scelto?.tipoMisura == TipoMisura.tempo &&
+                        widget.esistente == null) {
+                      _ctrlTarget.text = '60';
+                    }
+                  });
+                },
+              ),
+              const SizedBox(height: 12),
+
+              // Riga 1: Serie e Ripetizioni (oppure Secondi se a tempo)
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _ctrlSerie,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(labelText: l10n.labelSerie),
                     ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-
-            // Riga 2: Peso (kg) e Pausa (sec)
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _ctrlPeso,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(labelText: l10n.labelPesoKg),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextField(
+                      controller: _ctrlTarget,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: isTempo ? l10n.labelSec : l10n.labelRep,
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextField(
-                    controller: _ctrlPausa,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(labelText: l10n.labelPausaSec),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-
-            // Riga 3: Note libere
-            TextField(
-              controller: _ctrlNote,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l10n.labelNote,
-                hintText: l10n.noteHint,
+                ],
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+
+              // Riga 2: Peso (kg) e Pausa (sec)
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _ctrlPeso,
+                      keyboardType:
+                          const TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(labelText: l10n.labelPesoKg),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextField(
+                      controller: _ctrlPausa,
+                      keyboardType: TextInputType.number,
+                      decoration:
+                          InputDecoration(labelText: l10n.labelPausaSec),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+
+              // Riga 3: Note libere
+              TextField(
+                controller: _ctrlNote,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  labelText: l10n.labelNote,
+                  hintText: l10n.noteHint,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       actions: [
