@@ -51,7 +51,7 @@ class ServizioFrasi {
     }
     return const FraseMotivazionale(
       testo: 'Non c\'è la connessione, allenati e zitto!',
-      autore: 'RepLedger Offline',
+      autore: 'Giorgione',
       isOffline: true,
     );
   }
