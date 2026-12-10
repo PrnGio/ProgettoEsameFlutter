@@ -8,7 +8,8 @@
     Termina eventuali processi Dart bloccati nel terminale PowerShell: taskkill /F /IM dart.exe
     flutter gen-l10n rignera subito classse con traduzioni
     flutter pub add hugeicons pacchetto per le iconee
-
+    flutter pub add -d flutter_launcher_icons Invece di ridimensionare manualmente decine di file nelle cartelle di sistema, usa il pacchetto ufficiale flutter_launcher_icons come strumento di sviluppo (non appesantisce l'app finale).
+    dart run flutter_launcher_icons genera in auto le icone
 
 
 -Le modifiche in pubspec.yaml

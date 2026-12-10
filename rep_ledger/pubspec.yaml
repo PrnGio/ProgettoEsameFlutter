@@ -23,7 +23,17 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.9.3
 
 flutter:
   uses-material-design: true
   generate: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  web:
+    generate: true
+  image_path: "assets/icona.png"
+  adaptive_icon_background: "#0D1015" #è lo stesso sfondo scuro di TemaApp, così su Android l'icona adattiva non avrà bordi bianchi intorno
+  adaptive_icon_foreground: "assets/icona.png"
