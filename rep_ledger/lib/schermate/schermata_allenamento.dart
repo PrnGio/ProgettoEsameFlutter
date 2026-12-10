@@ -384,9 +384,21 @@ class _DialogScegliEsercizioState extends State<_DialogScegliEsercizio> {
                 itemCount: filtrati.length,
                 itemBuilder: (context, index) {
                   final es = filtrati[index];
+                  final coloreCat = es.categoria.colore;
+
                   return ListTile(
-                    title: Text(es.nome),
-                    trailing: const Icon(Icons.add_circle_outline_rounded),
+                    leading: CircleAvatar(
+                      backgroundColor: coloreCat.withValues(alpha: 0.16),
+                      child: es.categoria.icona(),
+                    ),
+                    title: Text(
+                      es.nome,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    trailing: Icon(
+                      Icons.add_circle_outline_rounded,
+                      color: coloreCat,
+                    ),
                     onTap: () => Navigator.of(context).pop(es),
                   );
                 },
