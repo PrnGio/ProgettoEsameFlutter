@@ -26,6 +26,7 @@ class AllenamentoProvider extends ChangeNotifier {
     _esercizi = await _archivio.caricaEsercizi();
     _schede = await _archivio.caricaSchede();
     _sessioni = await _archivio.caricaSessioni();
+    _ordinaEsercizi(); // Ordina gli esercizi per categoria e nome
     notifyListeners();
   }
 
@@ -54,6 +55,7 @@ class AllenamentoProvider extends ChangeNotifier {
     );
 
     _esercizi.add(nuovo);
+    _ordinaEsercizi();
     notifyListeners();
     await _archivio.salvaEsercizi(_esercizi);
   }
@@ -104,5 +106,15 @@ class AllenamentoProvider extends ChangeNotifier {
     _sessioni.removeWhere((s) => s.id == id);
     notifyListeners();
     await _archivio.salvaSessioni(_sessioni);
+  }
+
+  /// Ordina gli esercizi seguendo l'ordine dei distretti muscolari (Petto -> Addome)
+  /// e in ordine alfabetico a parità di categoria.
+  void _ordinaEsercizi() {
+    _esercizi.sort((a, b) {
+      final confrontoCategoria = a.categoria.index.compareTo(b.categoria.index);
+      if (confrontoCategoria != 0) return confrontoCategoria;
+      return a.nome.toLowerCase().compareTo(b.nome.toLowerCase());
+    });
   }
 }
