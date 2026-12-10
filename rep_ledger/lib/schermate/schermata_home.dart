@@ -182,9 +182,11 @@ void _mostraDettaglioSessione(
       appBar: AppBar(
         title: Row(
           children: [
-            Icon(
-              Icons.bolt_rounded,
-              color: Theme.of(context).colorScheme.primary,
+            Image.asset(
+              'assets/ic_launcher.png',
+              width: 50,
+              height: 50,
+              fit: BoxFit.cover,
             ),
             const SizedBox(width: 8),
             Text(
