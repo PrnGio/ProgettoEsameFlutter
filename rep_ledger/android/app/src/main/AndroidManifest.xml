@@ -2,7 +2,7 @@
     <!-- Permesso necessario per scaricare le frasi motivazionali via HTTP -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="rep_ledger"
+        android:label="RepLedger"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
