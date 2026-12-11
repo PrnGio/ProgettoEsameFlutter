@@ -1,87 +1,90 @@
-// Salva e legge i dati locali in formato JSON tramite SharedPreferences
+// Salva e legge i dati locali tramite il database NoSQL Hive CE
 
-
-import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:rep_ledger/modelli/esercizio.dart';
 import 'package:rep_ledger/modelli/scheda.dart';
 import 'package:rep_ledger/modelli/sessione.dart';
 
 /// Servizio dedicato al salvataggio e caricamento locale (offline-first).
-/// Usa SharedPreferences per garantire compatibilità identica su Android e Web.
+/// Usa Hive CE: file binari su Android e IndexedDB su Web senza differenze di codice.
 class ArchivioLocale {
-  // Chiavi univoche con cui i dati vengono salvati nella memoria del dispositivo
-  static const String _chiaveEsercizi = 'catalogo_esercizi';
-  static const String _chiaveSchede = 'schede_utente';
-  static const String _chiaveSessioni = 'storico_sessioni';
+  // Riferimenti ai tre Box (contenitori) aperti all'avvio in main.dart
+  final Box _boxEsercizi = Hive.box('esercizi');
+  final Box _boxSchede = Hive.box('schede');
+  final Box _boxSessioni = Hive.box('sessioni');
+
+  /// Converte ricorsivamente le mappe restituite da Hive (Map<dynamic, dynamic>)
+  /// in Map<String, dynamic> compatibili con i metodi fromJson dei modelli.
+  Map<String, dynamic> _convertiMappa(Map<dynamic, dynamic> raw) {
+    return raw.map((key, value) {
+      if (value is Map) {
+        return MapEntry(key.toString(), _convertiMappa(value));
+      } else if (value is List) {
+        return MapEntry(
+          key.toString(),
+          value.map((e) => e is Map ? _convertiMappa(e) : e).toList(),
+        );
+      }
+      return MapEntry(key.toString(), value);
+    });
+  }
 
   // --- ESERCIZI ---
 
-  /// Legge il catalogo esercizi. Se è il primo avvio (null), carica quelli predefiniti.
+  /// Legge il catalogo esercizi. Se il Box è vuoto (primo avvio), carica quelli predefiniti.
   Future<List<Esercizio>> caricaEsercizi() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_chiaveEsercizi);
-
-    if (jsonString == null) {
-      // Primo avvio dell'app: restituiamo una copia modificabile del catalogo iniziale
+    if (_boxEsercizi.isEmpty) {
       return List<Esercizio>.from(Esercizio.catalogoIniziale);
     }
 
-    // Decodifica la stringa JSON in una lista dinamica e ricostruisce ogni Esercizio
-    final List<dynamic> listaDecodificata = jsonDecode(jsonString) as List<dynamic>;
-    return listaDecodificata
-        .map((item) => Esercizio.fromJson(item as Map<String, dynamic>))
+    return _boxEsercizi.values
+        .map((item) => Esercizio.fromJson(_convertiMappa(item as Map)))
         .toList();
   }
 
-  /// Salva l'intera lista degli esercizi convertendola in testo JSON.
+  /// Salva ogni esercizio nel Box usando il suo id come chiave univoca.
   Future<void> salvaEsercizi(List<Esercizio> esercizi) async {
-    final prefs = await SharedPreferences.getInstance();
-    final listaMappe = esercizi.map((e) => e.toJson()).toList();
-    await prefs.setString(_chiaveEsercizi, jsonEncode(listaMappe));
+    await _boxEsercizi.clear();
+    await _boxEsercizi.putAll({
+      for (final e in esercizi) e.id: e.toJson(),
+    });
   }
 
   // --- SCHEDE ---
 
   /// Legge le schede create dall'utente. All'inizio restituisce una lista vuota.
   Future<List<SchedaAllenamento>> caricaSchede() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_chiaveSchede);
+    if (_boxSchede.isEmpty) return [];
 
-    if (jsonString == null) return [];
-
-    final List<dynamic> listaDecodificata = jsonDecode(jsonString) as List<dynamic>;
-    return listaDecodificata
-        .map((item) => SchedaAllenamento.fromJson(item as Map<String, dynamic>))
+    return _boxSchede.values
+        .map((item) => SchedaAllenamento.fromJson(_convertiMappa(item as Map)))
         .toList();
   }
 
-  /// Salva tutte le schede dell'utente su disco.
+  /// Salva tutte le schede dell'utente nel Box tramite scrittura batch.
   Future<void> salvaSchede(List<SchedaAllenamento> schede) async {
-    final prefs = await SharedPreferences.getInstance();
-    final listaMappe = schede.map((s) => s.toJson()).toList();
-    await prefs.setString(_chiaveSchede, jsonEncode(listaMappe));
+    await _boxSchede.clear();
+    await _boxSchede.putAll({
+      for (final s in schede) s.id: s.toJson(),
+    });
   }
 
   // --- SESSIONI (STORICO ALLENAMENTI) ---
 
   /// Legge lo storico degli allenamenti svolti.
   Future<List<SessioneAllenamento>> caricaSessioni() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_chiaveSessioni);
+    if (_boxSessioni.isEmpty) return [];
 
-    if (jsonString == null) return [];
-
-    final List<dynamic> listaDecodificata = jsonDecode(jsonString) as List<dynamic>;
-    return listaDecodificata
-        .map((item) => SessioneAllenamento.fromJson(item as Map<String, dynamic>))
+    return _boxSessioni.values
+        .map((item) => SessioneAllenamento.fromJson(_convertiMappa(item as Map)))
         .toList();
   }
 
-  /// Salva lo storico degli allenamenti svolti su disco.
+  /// Salva lo storico degli allenamenti svolti nel Box.
   Future<void> salvaSessioni(List<SessioneAllenamento> sessioni) async {
-    final prefs = await SharedPreferences.getInstance();
-    final listaMappe = sessioni.map((s) => s.toJson()).toList();
-    await prefs.setString(_chiaveSessioni, jsonEncode(listaMappe));
+    await _boxSessioni.clear();
+    await _boxSessioni.putAll({
+      for (final s in sessioni) s.id: s.toJson(),
+    });
   }
 }
