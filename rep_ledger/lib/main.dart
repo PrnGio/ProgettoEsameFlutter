@@ -5,6 +5,7 @@ import 'package:rep_ledger/providers/allenamento_provider.dart';
 import 'package:rep_ledger/providers/impostazioni_provider.dart';
 import 'package:rep_ledger/schermate/schermata_principale.dart';
 import 'package:rep_ledger/tema_app.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
 /// Funzione principale da cui parte l'applicazione.
 /// È 'async' perché prima di disegnare lo schermo leggiamo i dati salvati.
@@ -19,6 +20,12 @@ void main() async {
   // 2. Carichiamo esercizi, schede e storico allenamenti dal dispositivo
   final allenamentoProvider = AllenamentoProvider();
   await allenamentoProvider.caricaTutto();
+
+
+  await Hive.initFlutter();
+  await Hive.openBox('esercizi');
+  await Hive.openBox('schede');
+  await Hive.openBox('sessioni');
 
   // Avviamo l'app rendendo disponibili entrambi i Provider a tutte le schermate
   runApp(

@@ -8,6 +8,7 @@
     Termina eventuali processi Dart bloccati nel terminale PowerShell: taskkill /F /IM dart.exe
     flutter gen-l10n rignera subito classse con traduzioni
     flutter pub add hugeicons pacchetto per le iconee
+    flutter pub add hive_ce hive_ce_flutter per il db noSql
 
 
 -Le modifiche in pubspec.yaml
