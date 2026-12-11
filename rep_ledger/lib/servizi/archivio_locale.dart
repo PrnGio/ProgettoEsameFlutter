@@ -16,8 +16,8 @@ class ArchivioLocale {
     return await Hive.openBox(nome);
   }
 
-  /// Converte ricorsivamente le mappe restituite da Hive (Map<dynamic, dynamic>)
-  /// in Map<String, dynamic> compatibili con i metodi fromJson dei modelli.
+  /// Converte ricorsivamente le mappe restituite da Hive
+  /// in Map compatibili con i metodi fromJson dei modelli.
   Map<String, dynamic> _convertiMappa(Map<dynamic, dynamic> raw) {
     return raw.map((key, value) {
       if (value is Map) {
