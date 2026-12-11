@@ -1,3 +1,9 @@
 lib/servizi/archivio_locale.dart
     Si occupa solo della persistenza su disco: converte le liste di oggetti Dart in stringhe JSON (jsonEncode) 
     per salvarle e fa il percorso inverso (jsonDecode) all'avvio.
+
+
+
+
+
+calma devo cambiare metodo non va bene salvare tutto su shared preferences su pub.dev hive_ce per database no sql DA IMPLEMENTARE
