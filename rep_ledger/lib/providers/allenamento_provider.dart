@@ -60,11 +60,31 @@ class AllenamentoProvider extends ChangeNotifier {
     await _archivio.salvaEsercizi(_esercizi);
   }
 
-  /// Elimina un esercizio solo se è stato creato dall'utente (non predefinito).
+/// Elimina un esercizio solo se è stato creato dall'utente (non predefinito)
+  /// e lo rimuove a cascata da tutte le schede in cui era presente.
   Future<void> eliminaEsercizio(String id) async {
+    final prima = _esercizi.length;
     _esercizi.removeWhere((e) => e.id == id && !e.isPredefinito);
+
+    // Se l'esercizio era predefinito (non rimosso), non serve fare altro
+    if (_esercizi.length == prima) return;
+
+    // Rimuove eventuali riferimenti all'esercizio eliminato da tutte le schede
+    bool schedeModificate = false;
+    for (final scheda in _schede) {
+      final lenPrima = scheda.esercizi.length;
+      scheda.esercizi.removeWhere((voce) => voce.esercizioId == id);
+      if (scheda.esercizi.length != lenPrima) {
+        schedeModificate = true;
+      }
+    }
+
     notifyListeners();
+
     await _archivio.salvaEsercizi(_esercizi);
+    if (schedeModificate) {
+      await _archivio.salvaSchede(_schede);
+    }
   }
 
   // --- GESTIONE SCHEDE ---

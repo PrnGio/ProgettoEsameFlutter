@@ -232,9 +232,11 @@ class _PaginaEditorSchedaState extends State<_PaginaEditorScheda> {
                 return Card(
                   margin: const EdgeInsets.only(bottom: 10),
                   child: ListTile(
-                    onTap: () => _configuraEsercizio(indiceModifica: index),
+                    onTap: esercizio == null //protegge schede gia salvate in hive prima della modifica del provider per evitare crash
+                        ? null
+                        : () => _configuraEsercizio(indiceModifica: index),
                     title: Text(
-                      esercizio?.nome ?? item.esercizioId,
+                      esercizio?.nome ?? 'Esercizio rimosso',
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     subtitle: Column(
@@ -311,7 +313,11 @@ class _DialogEsercizioSchedaState extends State<_DialogEsercizioScheda> {
   void initState() {
     super.initState();
     final provider = context.read<AllenamentoProvider>();
-    _esercizioId = widget.esistente?.esercizioId ?? provider.esercizi.first.id;
+    final idEsistente = widget.esistente?.esercizioId; //Controlla che l'ID passato da widget.esistente esista ancora nel catalogo prima di assegnarlo a _esercizioId, ripiegando altrimenti sul primo esercizio disponibile
+    final esisteAncora =
+        idEsistente != null && provider.trovaEsercizioPerId(idEsistente) != null;
+
+    _esercizioId = esisteAncora ? idEsistente : provider.esercizi.first.id;
 
     // Se stiamo modificando un esercizio esistente, preselezioniamo la sua categoria
     if (widget.esistente != null) {
