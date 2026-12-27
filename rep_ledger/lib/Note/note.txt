@@ -35,4 +35,6 @@
     schermata_allenamento gestisce i log di una scheda avviata o sessione libera e permette di tenere traccia dei pesi rep rempo ecc...
     servizio_frasi chiamata get per frase motivazionale del giorno collegandomi con http
     schermata_home aggiunge il riquadro per mostrare frase motivazionale i pulsanti per avviare da scheda o inizializzare una sessione libera storico allenamenti slavati
-    
+
+
+-Prossima volta verificare varie eccezioni e poi stendere la relazione
