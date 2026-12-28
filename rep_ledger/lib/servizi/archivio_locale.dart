@@ -21,9 +21,9 @@ class ArchivioLocale {
   }
 
   /// 2. IL TRADUTTORE DI MAPPE (il pezzo più brutto ma indispensabile)
-  /// Quando tiro fuori i dati da Hive, lui me li dà come "Map<dynamic, dynamic>",
+  /// Quando tiro fuori i dati da Hive, lui me li dà come "Map dynamic, dynamic",
   /// cioè una mappa generica dove non garantisce che le etichette siano testo (String).
-  /// Però i nostri modelli (fromJson) pretendono per forza "Map<String, dynamic>", sennò esplodono.
+  /// Però i nostri modelli (fromJson) pretendono per forza "Map String, dynamic", sennò esplodono.
   /// Questa funzione prende la mappa e forza tutte le chiavi a diventare String.
   /// Se dentro trova altre mappe o liste (es. gli esercizi dentro una scheda, o le serie
   /// dentro un allenamento), ci entra dentro a catena e traduce anche quelle.

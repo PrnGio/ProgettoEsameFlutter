@@ -143,7 +143,9 @@ void _mostraDettaglioSessione(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        esercizio?.nome ?? esSessione.esercizioId,
+                        esercizio?.nome ?? (l10n.localeName.startsWith('it') // gestisco in caso rimuovo esercizio presente nello storico
+                                            ? 'Esercizio rimosso'
+                                            : 'Removed exercise'),
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 4),
