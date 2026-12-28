@@ -146,6 +146,7 @@ lib/
   - `_mostraSceltaScheda(schede, l10n)` → mostra la selezione delle schede o uno `SnackBar` se non ce ne sono.
   - `_formattaData(data)` → formatta data e ora in stringa.
   - `_mostraDettaglioSessione(sessione, provider, l10n)` → mostra data, esercizi e serie in un dialog.
+  riscontrato e risolto problema in caso un nuovo esercizio appartenente ad una sessione venisse eliminato ora compare una frase senza un numero id random.
   - `build(context)` → renderizza frase, azioni e storico; calcola il numero di serie completate.
 - **Dipendenze e collegamenti:** Provider allenamento e impostazioni, `ServizioFrasi`, modelli scheda/sessione, `SchermataAllenamento`, `AppLocalizations`; `Image.asset` usa `assets/ic_launcher.png`.
 
