@@ -44,8 +44,8 @@ class ServizioFrasi {
     // Frase di riserva garantita anche in modalità aereo
     if (codiceLingua == 'en') {
       return const FraseMotivazionale(
-        testo: 'Discipline is choosing between what you want now and what you want most.',
-        autore: 'Abraham Lincoln',
+        testo: 'There is no connection, train and shut up!',
+        autore: 'Giorgione',
         isOffline: true,
       );
     }
