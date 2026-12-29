@@ -36,11 +36,11 @@ L'app è strutturata su 4 sezioni principali collegate tramite **`NavigationBar`
 
 | Home (Mobile) | Schede / Editor (Mobile) | Allenamento (Mobile) |
 | :---: | :---: | :---: |
-| ![Home Mobile](docs/screenshots/home_mobile.png) | ![Schede Mobile](docs/screenshots/schede_mobile.png) | ![Allenamento Mobile](docs/screenshots/allenamento_mobile.png) |
+| ![Home Mobile](docs/screenshots/home_mobile.jpeg) | ![Schede Mobile](docs/screenshots/schede_mobile.jpeg) | ![Allenamento Mobile](docs/screenshots/allenamento_mobile.jpeg) |
 
 | Vista Desktop / Web (Layout responsive) | Modalità offline / Tema chiaro |
 | :---: | :---: |
-| ![Web Desktop](docs/screenshots/web_desktop.png) | ![Offline o Tema Chiaro](docs/screenshots/tema_chiaro_offline.png) |
+| ![Web Desktop](docs/screenshots/web_desktop.png) | ![Offline o Tema Chiaro](docs/screenshots/tema_chiaro_offline.jpeg) |
 
 ---
 
